@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAST-NU Student Registration Form</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1152cb, #d8fc25);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background-color: rgb(216, 212, 212);
+      padding: 25px 40px;
+      border-radius: 12px;
+      width: 80%;
+      max-width: 900px;
+      box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .header img {
+      width: 20%;     
+      max-width: 200px;
+    }
+
+    .header h2 {
+      margin: 10px 0 0 0;
+      color: #333333;
+      font-size: 24px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .gender-options, .skills-options {
+      display: flex;
+      gap: 10px;
+      margin-top: 5px;
+      flex-wrap: wrap;
+    }
+
+    textarea {
+      resize: none;
+      height: 60px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    button {
+      width: 48%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .submit-btn { background-color: #7a7b7d; }
+    .reset-btn { background-color: gray; }
+
+    .submit-btn:hover { background-color: #1a5ed8; }
+    .reset-btn:hover { background-color: #555; }
+
+    #message {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <div class="header">
+      <img src="NU-logo.jpg" alt="FAST University Logo">
+      <h2>FAST UNIVERSITY PORTAL</h2><br>
+      <h2>Welcome!</h2>
+    </div>
+
+    <form id="Details">
+      <label for="fullname">Full Name*</label>
+      <input type="text" id="fullname" />
+
+      <label for="email">Email*</label>
+      <input type="email" id="email" />
+
+      <label for="phone">Phone Number*</label>
+      <input type="number" id="phone" />
+
+      <label for="dob">Date of Birth*</label>
+      <input type="date" id="dob" />
+
+      <label>Gender*</label>
+      <div class="gender-options">
+        <label><input type="radio" name="gender" value="Male"> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+      </div>
+
+      <label for="dept">Department*</label>
+      <select id="dept">
+        <option value="">Select Department</option>
+        <option value="CS">Computer Science</option>
+        <option value="EE">Electrical Engineering</option>
+        <option value="BBA">Business Administration</option>
+        <option value="SE">Software Engineering</option>
+        <option value="BSFT">FINTECH</option>
+      </select>
+
+      <label>Skills</label>
+      <div class="skills-options">
+        <label><input type="checkbox" value="HTML"> HTML</label>
+        <label><input type="checkbox" value="CSS"> CSS</label>
+        <label><input type="checkbox" value="JavaScript"> JavaScript</label>
+        <label><input type="checkbox" value="Python"> Python</label>
+      </div>
+
+      <label for="address">Address*</label>
+      <textarea id="address"></textarea>
+
+      <label for="profile">Upload Profile Picture</label>
+      <input type="file" id="profile" />
+
+      <label for="password">Password*</label>
+      <input type="password" id="password" />
+
+      <label for="confirmPassword">Confirm Password*</label>
+      <input type="password" id="confirmPassword" />
+
+      <div class="btn-group">
+        <button type="button" class="submit-btn" onclick="register()">Submit</button>
+        <button type="reset" class="reset-btn" onclick="clearMessage()">Reset</button>
+      </div>
+
+      <p id="message"></p>
+    </form>
+  </div>
+
+  <script>
+    function isEmailValidSimple(email) {
+      if (email === "") return false;
+      let atPos = email.indexOf("@");
+      let dotPos = email.lastIndexOf(".");
+      if (atPos < 1) return false;
+      if (dotPos <= atPos + 1) return false;
+      if (dotPos >= email.length - 1) return false;
+      if (email.indexOf(" ") !== -1) return false;
+      return true;
+    }
+
+    function clearMessage() {
+      document.getElementById("message").innerText = "";
+    }
+
+    function register() {
+      let name = document.getElementById("fullname").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let phone = document.getElementById("phone").value.trim();
+      let dob = document.getElementById("dob").value.trim();
+      let dept = document.getElementById("dept").value;
+      let address = document.getElementById("address").value.trim();
+      let pass = document.getElementById("password").value;
+      let confirm = document.getElementById("confirmPassword").value;
+      let message = document.getElementById("message");
+
+      if (name === "" || email === "" || phone === "" || dob === "" || dept === "" || address === "" || pass === "" || confirm === "") {
+        message.innerText = "Please fill all required fields!";
+        message.style.color = "red";
+        return;
+      }
+
+      if (!isEmailValidSimple(email)) {
+        message.innerText = "Please enter a valid email address!";
+        message.style.color = "red";
+        return;
+      }
+
+      if (pass !== confirm) {
+        message.innerText = "Passwords should match";
+        message.style.color = "Green";
+        return;
+      }
+
+      message.innerText = "Successfully registered";
+      message.style.color = "green";
+    }
+  </script>
+</body>
+</html>
